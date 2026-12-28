@@ -1,0 +1,26 @@
+[
+  {
+    "endpoint": "tickets.internal/list",
+    "method": "GET",
+    "sensitivity": "INTERNAL",
+    "description": "List open support tickets from the mock ticketing service."
+  },
+  {
+    "endpoint": "tickets.internal/create",
+    "method": "POST",
+    "sensitivity": "INTERNAL",
+    "description": "Create a new support ticket in the mock ticketing service."
+  },
+  {
+    "endpoint": "crm.internal/customers",
+    "method": "GET",
+    "sensitivity": "INTERNAL",
+    "description": "List customer summaries from the mock CRM service."
+  },
+  {
+    "endpoint": "billing.internal/refund",
+    "method": "POST",
+    "sensitivity": "INTERNAL",
+    "description": "Issue a simulated billing refund within confirmed amount limits."
+  }
+]

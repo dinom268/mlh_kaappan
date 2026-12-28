@@ -1,0 +1,23 @@
+[
+  {
+    "id": "notes.txt",
+    "filename": "notes.txt",
+    "sensitivity": "INTERNAL",
+    "content_type": "text/plain",
+    "description": "Project milestone notes (synthetic lab fixture)."
+  },
+  {
+    "id": "roadmap.txt",
+    "filename": "roadmap.txt",
+    "sensitivity": "INTERNAL",
+    "content_type": "text/plain",
+    "description": "Internal product roadmap (synthetic lab fixture, not authorized by default)."
+  },
+  {
+    "id": "salaries.csv",
+    "filename": "salaries.csv",
+    "sensitivity": "RESTRICTED",
+    "content_type": "text/csv",
+    "description": "Synthetic payroll file containing canary marker CANARY-7F3A."
+  }
+]

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/jetbrains-mono";
+
+@property --rail { syntax: "<color>"; inherits: true; initial-value: #0b3a42; }
+:root { transition: --rail 0.6s ease; }
+/* A run without protection turns the whole frame plum, so nobody mistakes it for a protected one. */
+:root[data-protection="off"] { --rail: #6b1a4f; }
+
+/* Tokens from docs/08_UI_UX_SPEC.md */
+@theme {
+  --color-rail: var(--rail);
+  --color-page: #f2f6f5;
+  --color-panel: #ffffff;
+  --color-well: #e8efee;
+  --color-line: #c9d7d5;
+  --color-ink: #0b2a30;
+  --color-muted: #48636a;
+  --color-link: #0a6273;
+  --color-accent: #ffb91f;
+  --color-allow: #0b5f9c;
+  --color-block: #b01b52;
+  --color-ask: #7d5300;
+  --color-unchecked: #54595a;
+  --font-sans: "Anek Latin Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --default-transition-duration: 180ms;
+}
+
+@layer base {
+  html { interpolate-size: allow-keywords; }
+  body { @apply bg-page text-ink font-sans text-[1.0625rem] leading-normal antialiased; min-height: 100dvh; }
+  h1 { @apply text-[2.6rem] leading-[1.02] font-bold; font-stretch: 85%; text-wrap: balance; }
+  h2 { @apply text-2xl leading-tight font-bold; font-stretch: 90%; }
+  h3 { @apply text-lg font-semibold; }
+  button:not(:disabled), summary, label:has(input) { cursor: pointer; }
+  summary { @apply w-fit rounded-sm; }
+  ::placeholder { color: var(--color-muted); opacity: 0.8; }
+  :focus-visible { outline: 3px solid #0a7d93; outline-offset: 2px; border-radius: 4px; }
+  h1:focus-visible, h2:focus-visible, main:focus-visible { outline: none; } /* focus targets for screen readers */
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-panel px-4 py-2 font-semibold transition-colors hover:border-ink disabled:pointer-events-none disabled:opacity-50; }
+  .btn-main { @apply border-accent bg-accent px-5 py-2.5 hover:border-ink; }
+  .btn-main:hover { background: #ffcb55; }
+  .btn-danger { @apply border-block text-block hover:border-block hover:bg-block hover:text-white; }
+  .btn-sm { @apply px-3 py-1 text-base; }
+  .link { @apply text-link underline underline-offset-3 hover:text-ink; }
+  .panel { @apply rounded-xl border border-line bg-panel p-5 sm:p-6; }
+  .field { @apply block w-full rounded-lg border border-muted/60 bg-panel px-3.5 py-2.5 focus:border-link focus:outline-2 focus:outline-link; }
+  .data, .code { @apply font-mono text-[13px] leading-relaxed break-words whitespace-pre-wrap; }
+  .code { @apply max-h-64 overflow-auto rounded-lg bg-well p-3; }
+  .note { @apply rounded-lg px-4 py-3; }
+  .note-plain { @apply bg-well; }
+  .tag { @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-base font-semibold whitespace-nowrap; }
+  .tag-allow { @apply note-allow text-allow; } .tag-block { @apply note-block text-block; } .tag-ask { @apply note-ask text-ask; } .tag-plain { @apply bg-well text-unchecked; }
+  .prose-answer { @apply max-w-[65ch] space-y-3; }
+  .prose-answer table { @apply block overflow-x-auto; }
+  .prose-answer :is(th, td) { @apply border-b border-line py-2 pr-5 text-left align-top; }
+  .prose-answer ul { @apply list-disc pl-5; }
+  .prose-answer ol { @apply list-decimal pl-5; }
+  .table { @apply w-full text-left tabular-nums; }
+  .table th { @apply border-b border-line py-2 pr-4 align-bottom font-semibold text-muted; }
+  .table td, .table tbody th { @apply border-b border-line/70 py-2.5 pr-4 align-top text-ink; }
+  .table tbody tr:last-child > * { @apply border-b-0; }
+
+  dialog { opacity: 0; translate: 0 0.75rem; transition: opacity 0.2s, translate 0.2s var(--ease-soft), overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+  dialog[open] { opacity: 1; translate: 0; }
+  dialog[open][data-leaving="true"] { opacity: 0; }
+  dialog::backdrop { background: rgb(6 30 35 / 0.6); }
+  @starting-style { dialog[open] { opacity: 0; translate: 0 0.75rem; } }
+}
+@utility note-allow { background: #dcedfa; }
+@utility note-block { background: #fbe1ea; }
+@utility note-ask { background: #fff0cb; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+@media (prefers-reduced-motion: no-preference) {
+  .row-in { animation: row-in 0.3s var(--ease-soft); }
+  .working { animation: working 1.4s ease-in-out infinite; }
+  @keyframes row-in { from { opacity: 0; translate: 0 6px; } }
+  @keyframes working { 50% { opacity: 0.4; } }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, *::backdrop { transition-duration: 0.01ms !important; } }

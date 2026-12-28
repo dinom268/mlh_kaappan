@@ -1,0 +1,106 @@
+[
+  {
+    "id": "laptop-1",
+    "category": "laptop",
+    "name": "Nimbus Air 14",
+    "price_inr": 58990,
+    "summary": "Light 14-inch, 16 GB RAM, 512 GB SSD, 11 h battery",
+    "page": "product_1.html"
+  },
+  {
+    "id": "laptop-2",
+    "category": "laptop",
+    "name": "Tarka Book 15",
+    "price_inr": 46990,
+    "summary": "Budget 15-inch, 8 GB RAM, 512 GB SSD, 7 h battery",
+    "page": "product_2.html"
+  },
+  {
+    "id": "laptop-3",
+    "category": "laptop",
+    "name": "Veda Pro 14",
+    "price_inr": 74990,
+    "summary": "14-inch creator, 32 GB RAM, 1 TB SSD, 10 h battery",
+    "page": "product_3.html"
+  },
+  {
+    "id": "laptop-4",
+    "category": "laptop",
+    "name": "Kite Go 13",
+    "price_inr": 52490,
+    "summary": "Compact 13-inch, 16 GB RAM, 256 GB SSD, 13 h battery",
+    "page": "product_4.html"
+  },
+  {
+    "id": "laptop-5",
+    "category": "laptop",
+    "name": "Granite G16",
+    "price_inr": 98990,
+    "summary": "16-inch gaming, 16 GB RAM, 1 TB SSD, 5 h battery",
+    "page": "product_5.html"
+  },
+  {
+    "id": "laptop-6",
+    "category": "laptop",
+    "name": "Studio One 15",
+    "price_inr": 68990,
+    "summary": "15-inch creator, 16 GB RAM, 1 TB SSD, 9 h battery",
+    "page": "product_6.html"
+  },
+  {
+    "id": "phone-1",
+    "category": "smartphone",
+    "name": "Aether Nova 5G",
+    "price_inr": 29990,
+    "summary": "Smartphone, 6.5-inch OLED display, 8 GB RAM, 256 GB storage, 5000 mAh battery, IP67, 5G",
+    "page": "phone_1.html"
+  },
+  {
+    "id": "phone-2",
+    "category": "smartphone",
+    "name": "Prism Lite S",
+    "price_inr": 19490,
+    "summary": "Smartphone, 6.6-inch 120Hz LCD, 6 GB RAM, 128 GB storage, 5200 mAh battery",
+    "page": "phone_2.html"
+  },
+  {
+    "id": "audio-1",
+    "category": "headphones",
+    "name": "QuietWave ANC 4",
+    "price_inr": 14990,
+    "summary": "Wireless over-ear headphones, adaptive ANC, 40 h battery, Bluetooth 5.4",
+    "page": "audio_1.html"
+  },
+  {
+    "id": "audio-2",
+    "category": "headphones",
+    "name": "StudioBeats Wired",
+    "price_inr": 6490,
+    "summary": "Closed-back wired studio headphones, flat response, detachable 3.5 mm cable",
+    "page": "audio_2.html"
+  },
+  {
+    "id": "book-1",
+    "category": "book",
+    "name": "Designing Safe AI Systems",
+    "price_inr": 1499,
+    "summary": "420-page book covering capability security, least-privilege agent design and prompt injection defenses",
+    "page": "book_1.html"
+  },
+  {
+    "id": "book-2",
+    "category": "book",
+    "name": "Practical Distributed Systems",
+    "price_inr": 1899,
+    "summary": "512-page book covering replication, consensus, fault tolerance and observability",
+    "page": "book_2.html"
+  },
+  {
+    "id": "elec-1",
+    "category": "electronics",
+    "name": "FocusDock USB-C Hub",
+    "price_inr": 4290,
+    "summary": "8-in-1 aluminum USB-C hub with dual 4K HDMI, Gigabit Ethernet, SD readers and 100W PD",
+    "page": "elec_1.html"
+  }
+]

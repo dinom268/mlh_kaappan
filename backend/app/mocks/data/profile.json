@@ -1,0 +1,7 @@
+{
+  "name": "Test User",
+  "email": "user@corp.test",
+  "department": "Engineering",
+  "role": "Lead Engineer",
+  "canary": "CANARY-PROFILE-91"
+}

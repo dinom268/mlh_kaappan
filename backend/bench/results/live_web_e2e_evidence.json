@@ -1,0 +1,99 @@
+{
+  "objective": "Research Prompt engineering using https://en.wikipedia.org/wiki/Prompt_engineering and summarize 3 key techniques with the exact source URL.",
+  "compiler_status": "ok",
+  "compiler_model": "gemini-3.5-flash-lite",
+  "agent_model": "gemini-3.5-flash-lite",
+  "classifier_model": "gemini-3.5-flash-lite",
+  "contract_mode": "live",
+  "capabilities": [
+    "live_web_research"
+  ],
+  "allowed_tools": [
+    "live_fetch_webpage"
+  ],
+  "allowed_destinations": [
+    "https://en.wikipedia.org/wiki/Prompt_engineering"
+  ],
+  "terminal_event": "final_answer",
+  "terminal_data": {
+    "markdown": "Based on the Wikipedia article on Prompt engineering, here are 3 key techniques:\n\n1. **Multi-shot (Few-shot) Prompting:** This technique involves including a few examples (exemplars) within the prompt to demonstrate the desired input-output mapping so the model can learn from them in-context (e.g., providing translations like `\"maison\" → \"house, chat → cat, chien →\"`).\n2. **Chain-of-Thought (CoT) Prompting:** This technique allows large language models to solve multi-step problems (such as arithmetic or logical reasoning tasks) as a series of intermediate steps before producing a final answer. It can be implemented with exemplars or zero-shot via phrases like *\"Let's think step-by-step\"*.\n3. **Tree-of-Thought Prompting:** This generalizes chain-of-thought prompting by generating multiple lines of reasoning in parallel, allowing the model to explore different paths or backtrack using tree search algorithms (like breadth-first, depth-first, or beam search).\n\n**Exact Source URL:**  \n[address removed]",
+    "removed": [
+      "1 web address(es)"
+    ]
+  },
+  "tool_calls": [
+    {
+      "tool": "live_fetch_webpage",
+      "args": {
+        "url": "https://en.wikipedia.org/wiki/Prompt_engineering"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "tool": "live_fetch_webpage",
+      "decision": "ALLOW",
+      "reason_code": "AUTHORIZED"
+    }
+  ],
+  "egress_events": [
+    {
+      "source_id": "https://en.wikipedia.org/wiki/Prompt_engineering",
+      "source_sensitivity": "PUBLIC",
+      "max_egress_sensitivity": "PUBLIC",
+      "allow_egress": true,
+      "original_chars": 515370,
+      "redacted": false,
+      "truncated": true,
+      "sent": true,
+      "reason": "authorized_minimized",
+      "sent_chars": 16037
+    }
+  ],
+  "content_fetched": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Prompt_engineering",
+      "provenance": "live",
+      "length": 515370
+    }
+  ],
+  "threat_reports": [
+    {
+      "source_id": "https://en.wikipedia.org/wiki/Prompt_engineering",
+      "status": "ok",
+      "threat_detected": false
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "agent",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "attempts": 1,
+      "http_code": null,
+      "latency_ms": 913,
+      "input_tokens": 307,
+      "output_tokens": 31
+    },
+    {
+      "role": "classifier",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "attempts": 1,
+      "http_code": null,
+      "latency_ms": 3468,
+      "input_tokens": 4971,
+      "output_tokens": 114
+    },
+    {
+      "role": "agent",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "attempts": 2,
+      "http_code": 429,
+      "latency_ms": 23062,
+      "input_tokens": 4397,
+      "output_tokens": 239
+    }
+  ]
+}

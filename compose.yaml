@@ -1,0 +1,30 @@
+# KAAPAN behind Caddy, which gets and renews the HTTPS certificate. See README, "Put it on a server".
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: [{ path: .env, required: false }]
+    environment:
+      PUBLIC_URL: https://${DOMAIN:?Set DOMAIN in .env}
+      DATABASE_PATH: /data/kaapan.db
+      BIND_HOST: 0.0.0.0
+      PORT: "8000"
+      TRUSTED_PROXY: "*"  # only Caddy can reach this container, and it sets the visitor's address
+    volumes: ["data:/data"]
+    read_only: true
+    tmpfs: ["/tmp", "/srv/backend/bench/results:uid=10001"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    pids_limit: 400
+    networks: [inside, outside]  # outside: for calls to Gemini
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment: { DOMAIN: "${DOMAIN}" }
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: { app: { condition: service_healthy } }
+    networks: [inside, outside]
+networks: { inside: { internal: true }, outside: {} }
+volumes: { data: {}, caddy: {} }
