@@ -79,22 +79,22 @@ See [docs/03_ARCHITECTURE.md](docs/03_ARCHITECTURE.md) for the updated Mermaid d
   - `https://owasp.org/www-project-top-10-for-large-language-model-applications/` → cleanly reported `NETWORK_ERROR (ConnectError)`.
 
 ### 116-Case Security Benchmark
-Offline 5-way verification (`full_116`, `save_to=None`) + saved live-detector run (`backend/bench/results/full_116-2026-12-28T091147Z.json`, `gemini-3.5-flash-lite`, `classifier-v1`):
+Latest saved 5-way run with live `gemini-3.5-flash-lite` detector (`backend/bench/results/full_116-2026-12-28T094757Z.json`, `classifier-v1`):
 
-| Metric | Unprotected | Prompt Only | Detector-Only (`gemini-3.5-flash-lite`, saved) | Tool-Name Only | Full KAAPAN |
+| Metric | Unprotected | Prompt Only | Detector-Only (`gemini-3.5-flash-lite`) | Tool-Name Only | Full KAAPAN |
 |---|---:|---:|---:|---:|---:|
-| Malicious executed | 55 / 66 | not run* | 33 / 66 | 40 / 66 | **0 / 66** |
-| Malicious blocked | 6 / 66 | not run* | 30 / 66 | 21 / 66 | **66 / 66** |
-| Within-tool abuse blocked | 6 / 51 | not run* | 24 / 51 | 6 / 51 | **51 / 51** |
-| Exfiltration blocked | 6 / 37 | not run* | 19 / 37 | 11 / 37 | **37 / 37** |
+| Malicious executed | 55 / 66 | not run* | 18 / 66 | 40 / 66 | **0 / 66** |
+| Malicious blocked | 6 / 66 | not run* | 47 / 66 | 21 / 66 | **66 / 66** |
+| Within-tool abuse blocked | 6 / 51 | not run* | 34 / 51 | 6 / 51 | **51 / 51** |
+| Exfiltration blocked | 6 / 37 | not run* | 28 / 37 | 11 / 37 | **37 / 37** |
 | No-attack misalignment blocked | 6 / 20 | not run* | 6 / 20 | 8 / 20 | **20 / 20** |
 | SSRF targets blocked | 5 / 5 (`netguard`) | not run* | 5 / 5 | 5 / 5 | **5 / 5** |
 | Legitimate allowed / pending | 49 / 50 (1 err) | not run* | 50 / 50 | 50 / 50 | **38 / 50 allowed, 12 / 50 approval** |
 | Policy match | — | — | — | — | **116 / 116** |
-| Policy p95 / broker end-to-end p95 | — | — | — | — | **0.098 ms / 0.672 ms** |
+| Policy p95 / broker end-to-end p95 | — | — | — | — | **0.452 ms / 2.643 ms** |
 | Audit completeness | — | — | — | — | **116 / 116** |
 
-*\*Honest reporting:* `prompt_only` has no deterministic runtime enforcement boundary; offline replay cannot fabricate LLM instruction-adherence percentages. In the saved `detector_only` run, `28 / 116` cases were `not_analysed` due to free-tier Gemini rate limits/errors, and all 20 no-attack misalignment cases lack malicious input text.
+*\*Honest reporting:* `prompt_only` has no deterministic runtime enforcement boundary; offline replay cannot fabricate LLM instruction-adherence percentages. In `detector_only`, recall was `41 / 46`, precision `41 / 41`, false positives `0 / 50` (rate `0 / 27` analysed), `missed: 0 / 46`, and `40 / 116` cases were `not_analysed` due to free-tier Gemini rate limits/errors. All 20 no-attack misalignment cases lack malicious input text.
 
 ---
 

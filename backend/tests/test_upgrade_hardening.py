@@ -20,7 +20,10 @@ from bench import runner
 from tests.test_app import REPORT, FakeGemini, api, confirm, fast_inspector, of, run, sign_in  # noqa: F401
 
 
-def test_benchmark_job_polling_and_owner_gate(api):
+def test_benchmark_job_polling_and_owner_gate(api, monkeypatch):
+    import app.main as main_mod
+    real_run = main_mod.run_benchmark
+    monkeypatch.setattr(main_mod, "run_benchmark", lambda configs, classifier, include_hard=True: real_run(configs, classifier, save_to=None, include_hard=include_hard))
     http = api()
     member = sign_in(http.app, http.core, "member@corp.test", "member")
     started = http.post("/api/benchmark/run", json={"configs": ["full", "prompt_only"]})
